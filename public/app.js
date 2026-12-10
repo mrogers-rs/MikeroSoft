@@ -1,0 +1,163 @@
+(() => {
+  const games = window.MIKEROSOFT_GAMES;
+  const stage = document.getElementById("stage");
+  const dots = document.getElementById("dots");
+  const title = document.getElementById("info-title");
+  const tagline = document.getElementById("info-tagline");
+  const chips = document.getElementById("info-chips");
+  const play = document.getElementById("play");
+  const root = document.documentElement;
+  const n = games.length;
+  const STORE = "mikerosoft:last";
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Start on the game named in ?game= or #id, else the last one played.
+  const want = new URLSearchParams(location.search).get("game") || location.hash.slice(1) || localStorage.getItem(STORE);
+  let index = Math.max(0, games.findIndex((g) => g.id === want));
+  let dragOffset = 0; // in cards, while dragging
+
+  const cards = games.map((g, i) => {
+    const el = document.createElement("div");
+    el.className = "card" + (g.status === "soon" ? " soon" : "");
+    el.style.setProperty("--c", g.accent);
+    el.setAttribute("role", "group");
+    el.setAttribute("aria-label", `${g.title}, ${i + 1} of ${n}`);
+    if (g.status === "soon") {
+      el.innerHTML = `<div><div class="big"></div><span class="badge">Coming soon</span></div>`;
+      el.querySelector(".big").textContent = g.title;
+    } else {
+      const img = document.createElement("img");
+      img.src = g.image; img.alt = ""; img.draggable = false;
+      const label = document.createElement("div");
+      label.className = "label"; label.textContent = g.title;
+      el.append(img, label);
+    }
+    el.addEventListener("click", () => {
+      if (moved) return;
+      if (i === index) launch(); else go(i);
+    });
+    stage.appendChild(el);
+
+    const d = document.createElement("button");
+    d.className = "dot"; d.type = "button";
+    d.setAttribute("aria-label", g.title);
+    d.addEventListener("click", () => go(i));
+    dots.appendChild(d);
+    return el;
+  });
+
+  // Shortest signed distance around the loop.
+  const rel = (i) => {
+    let d = i - index - dragOffset;
+    if (d > n / 2) d -= n;
+    if (d < -n / 2) d += n;
+    return d;
+  };
+
+  function layout() {
+    const w = cards[0].offsetWidth;
+    cards.forEach((el, i) => {
+      const d = rel(i);
+      const a = Math.abs(d);
+      const x = d * w * 0.62;
+      const z = -a * 160;
+      const ry = Math.max(-50, Math.min(50, -d * 35));
+      const s = 1 - Math.min(a, 3) * 0.06;
+      el.style.transform = `translateX(${x}px) translateZ(${z}px) rotateY(${ry}deg) scale(${s})`;
+      el.style.zIndex = String(100 - Math.round(a * 10));
+      el.style.opacity = a > 2.6 ? "0" : String(1 - a * 0.18);
+      el.style.filter = a < 0.5 ? "none" : `brightness(${Math.max(0.45, 1 - a * 0.25)})`;
+      el.style.pointerEvents = a > 2.6 ? "none" : "";
+      el.classList.toggle("active", i === index && !dragOffset);
+      el.setAttribute("aria-hidden", i === index ? "false" : "true");
+    });
+  }
+
+  function update() {
+    const g = games[index];
+    root.style.setProperty("--accent", g.accent);
+    title.textContent = g.title;
+    tagline.textContent = g.tagline;
+    chips.replaceChildren(...g.genre.map((t) => {
+      const c = document.createElement("span"); c.className = "chip"; c.textContent = t; return c;
+    }));
+    if (g.status === "live") {
+      play.textContent = `Play ${g.title}`;
+      play.href = g.url;
+      play.classList.remove("disabled");
+      play.removeAttribute("aria-disabled");
+    } else {
+      play.textContent = "Coming soon";
+      play.removeAttribute("href");
+      play.classList.add("disabled");
+      play.setAttribute("aria-disabled", "true");
+    }
+    [...dots.children].forEach((d, i) => d.classList.toggle("active", i === index));
+    history.replaceState(null, "", "#" + g.id);
+    layout();
+  }
+
+  function go(i) {
+    index = ((i % n) + n) % n;
+    update();
+  }
+
+  function launch() {
+    const g = games[index];
+    if (g.status !== "live") return;
+    localStorage.setItem(STORE, g.id);
+    location.href = g.url;
+  }
+
+  play.addEventListener("click", () => localStorage.setItem(STORE, games[index].id));
+  document.querySelector(".prev").addEventListener("click", () => go(index - 1));
+  document.querySelector(".next").addEventListener("click", () => go(index + 1));
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { go(index - 1); e.preventDefault(); }
+    else if (e.key === "ArrowRight") { go(index + 1); e.preventDefault(); }
+    else if (e.key === "Enter" && (e.target === document.body || e.target === stage)) launch();
+  });
+
+  // Drag / swipe.
+  let startX = 0, dragging = false, moved = false, pid = null;
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    dragging = true; moved = false; startX = e.clientX; pid = e.pointerId;
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!dragging || e.pointerId !== pid) return;
+    const dx = e.clientX - startX;
+    if (!moved && Math.abs(dx) > 6) { moved = true; stage.classList.add("dragging"); }
+    if (moved) { dragOffset = -dx / (cards[0].offsetWidth * 0.62); layout(); }
+  });
+  const end = (e) => {
+    if (!dragging || e.pointerId !== pid) return;
+    dragging = false;
+    stage.classList.remove("dragging");
+    if (moved) {
+      const steps = Math.round(dragOffset) || (Math.abs(dragOffset) > 0.15 ? Math.sign(dragOffset) : 0);
+      dragOffset = 0;
+      go(index + steps);
+      setTimeout(() => (moved = false), 0);
+    }
+  };
+  window.addEventListener("pointerup", end);
+  window.addEventListener("pointercancel", end);
+
+  // Mouse wheel / trackpad.
+  let wheelLock = 0;
+  stage.addEventListener("wheel", (e) => {
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (Math.abs(d) < 8) return;
+    e.preventDefault();
+    const now = Date.now();
+    if (now - wheelLock < 350) return;
+    wheelLock = now;
+    go(index + Math.sign(d));
+  }, { passive: false });
+
+  window.addEventListener("resize", layout);
+  update();
+})();

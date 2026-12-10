@@ -1,0 +1,148 @@
+:root {
+  --bg: #0b0a1a;
+  --bg2: #1a1236;
+  --ink: #f5f3ff;
+  --muted: #a5a1c2;
+  --accent: #a78bfa;
+  --card-w: min(64vw, 300px);
+  --card-h: calc(var(--card-w) * 1.6);
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; height: 100%; }
+
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 50% 110%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 70%),
+    radial-gradient(900px 500px at 50% -20%, #2a1d5c, transparent 70%),
+    var(--bg);
+  transition: background 0.6s;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stars {
+  position: fixed; inset: 0; pointer-events: none; opacity: 0.5;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, #fff, transparent),
+    radial-gradient(1px 1px at 30% 70%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 55% 15%, #fff, transparent),
+    radial-gradient(1px 1px at 75% 45%, #fff, transparent),
+    radial-gradient(1px 1px at 90% 80%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 20% 90%, #fff, transparent),
+    radial-gradient(1px 1px at 65% 85%, #fff, transparent),
+    radial-gradient(1px 1px at 45% 40%, #fff, transparent);
+  background-size: 400px 400px;
+}
+
+.brand {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  padding: max(20px, env(safe-area-inset-top)) 16px 4px;
+}
+.logo { width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 6px 24px #8b5cf655; }
+.brand h1 { margin: 0; font-size: clamp(1.5rem, 5vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; }
+.mikero { color: var(--ink); }
+.soft { background: linear-gradient(90deg, #a78bfa, #ec4899); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.games { color: var(--muted); font-weight: 600; }
+
+main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 8px 0 12px; }
+
+/* Carousel */
+.carousel { position: relative; width: 100%; display: flex; align-items: center; justify-content: center; }
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: calc(var(--card-h) + 40px);
+  perspective: 1200px;
+  outline: none;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+.stage.dragging { cursor: grabbing; }
+
+.card {
+  position: absolute; left: 50%; top: 20px;
+  width: var(--card-w); height: var(--card-h);
+  margin-left: calc(var(--card-w) / -2);
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--bg2);
+  border: 2px solid color-mix(in srgb, var(--c) 50%, transparent);
+  box-shadow: 0 20px 50px #000a;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(.2,.8,.2,1), opacity 0.5s, filter 0.5s, box-shadow 0.5s;
+  will-change: transform;
+}
+.stage.dragging .card { transition: none; }
+.card.active { box-shadow: 0 24px 70px #000c, 0 0 50px color-mix(in srgb, var(--c) 45%, transparent); }
+.card img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.card .label {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 36px 14px 14px;
+  background: linear-gradient(transparent, #000d 55%);
+  font-weight: 800; font-size: 1.25rem;
+}
+
+.card.soon {
+  display: grid; place-items: center; text-align: center;
+  background:
+    repeating-linear-gradient(45deg, #ffffff06 0 14px, transparent 14px 28px),
+    radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--c) 40%, transparent), transparent 65%),
+    var(--bg2);
+}
+.card.soon .big { font-size: 2rem; font-weight: 900; color: var(--c); letter-spacing: -0.02em; padding: 0 12px; }
+.card.soon .badge {
+  margin-top: 12px; display: inline-block; padding: 6px 12px; border-radius: 999px;
+  border: 1px dashed var(--c); color: var(--ink); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+}
+
+.nav {
+  position: absolute; top: 50%; z-index: 50; transform: translateY(-50%);
+  width: 48px; height: 48px; border-radius: 50%;
+  border: 1px solid #ffffff22; background: #ffffff14; color: var(--ink);
+  font-size: 2rem; line-height: 1; cursor: pointer; backdrop-filter: blur(6px);
+  display: grid; place-items: center; padding-bottom: 4px;
+}
+.nav:hover { background: #ffffff26; }
+.nav.prev { left: max(8px, calc(50% - var(--card-w) - 140px)); }
+.nav.next { right: max(8px, calc(50% - var(--card-w) - 140px)); }
+
+/* Info panel */
+.info { text-align: center; padding: 0 20px; max-width: 520px; min-height: 150px; }
+.info h2 { margin: 0 0 4px; font-size: 1.7rem; letter-spacing: -0.01em; }
+.info p { margin: 0 0 10px; color: var(--muted); }
+.chips { display: flex; gap: 6px; justify-content: center; margin-bottom: 14px; flex-wrap: wrap; }
+.chip { font-size: 0.75rem; padding: 3px 10px; border-radius: 999px; background: #ffffff12; border: 1px solid #ffffff1f; color: var(--muted); }
+
+.play {
+  display: inline-block; min-width: 200px; padding: 14px 28px; border-radius: 999px;
+  background: var(--accent); color: #12081f; font-weight: 800; font-size: 1.15rem; text-decoration: none;
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 45%, transparent);
+  transition: transform 0.15s, background 0.4s, box-shadow 0.4s;
+}
+.play:hover { transform: translateY(-2px); }
+.play:active { transform: translateY(1px); }
+.play.disabled { background: #ffffff1a; color: var(--muted); box-shadow: none; pointer-events: none; }
+
+.dots { display: flex; gap: 8px; justify-content: center; }
+.dot { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; background: #ffffff33; cursor: pointer; transition: width 0.3s, background 0.3s; }
+.dot.active { width: 26px; border-radius: 999px; background: var(--accent); }
+
+footer { text-align: center; color: #ffffff55; font-size: 0.8rem; padding: 8px 0 max(14px, env(safe-area-inset-bottom)); }
+
+@media (max-height: 700px) {
+  :root { --card-w: min(52vw, 220px); }
+  .info { min-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, body { transition: none; }
+}

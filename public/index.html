@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0a1a">
+  <meta name="description" content="MikeroSoft Games: pick a game and play in your browser.">
+  <title>MikeroSoft Games</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <header class="brand">
+    <img class="logo" src="favicon.svg" alt="" width="44" height="44">
+    <h1><span class="mikero">Mikero</span><span class="soft">Soft</span> <span class="games">Games</span></h1>
+  </header>
+
+  <main>
+    <section class="carousel" aria-roledescription="carousel" aria-label="Games">
+      <button class="nav prev" type="button" aria-label="Previous game">&#8249;</button>
+      <div class="stage" id="stage" tabindex="0" aria-live="polite"></div>
+      <button class="nav next" type="button" aria-label="Next game">&#8250;</button>
+    </section>
+
+    <section class="info" id="info">
+      <h2 id="info-title"></h2>
+      <p id="info-tagline"></p>
+      <div class="chips" id="info-chips"></div>
+      <a class="play" id="play" href="#">Play</a>
+    </section>
+
+    <nav class="dots" id="dots" aria-label="Choose a game"></nav>
+  </main>
+
+  <footer>&copy; <span id="year"></span> MikeroSoft Games</footer>
+
+  <script src="games.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
