@@ -11,6 +11,17 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="apple-mobile-web-app-title" content="MikeroSoft">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <script>
+    // A game's "Return to MikeroSoft Games" link loads this page inside the game frame.
+    // When that happens, close the frame in the launcher instead of nesting a second launcher.
+    if (window.top !== window) {
+      try {
+        if (window.top.mikerosoftCloseGame) { window.top.mikerosoftCloseGame(); document.documentElement.style.display = "none"; }
+      } catch (e) { /* framed by another site: just show the launcher */ }
+    }
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -37,6 +48,13 @@
 
     <nav class="dots" id="dots" aria-label="Choose a game"></nav>
   </main>
+
+  <div class="player" id="player" hidden>
+    <iframe id="player-frame" title="Game" allow="autoplay; fullscreen; gamepad; screen-wake-lock" referrerpolicy="origin"></iframe>
+    <button class="player-exit" id="player-exit" type="button" aria-label="Back to MikeroSoft Games" hidden>
+      <img src="icon.svg" alt="">
+    </button>
+  </div>
 
   <footer>&copy; <span id="year"></span> MikeroSoft Games</footer>
 

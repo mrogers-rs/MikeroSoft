@@ -1,5 +1,7 @@
 // The game list for the carousel. To add a game, add an entry here.
 // image is the still shown before the clip plays; video is a short muted gameplay loop.
+// exitLink: true when the game has its own "Return to MikeroSoft Games" link;
+// otherwise the home-screen app shows a small home button over the game.
 // status: "live" shows a Play button; "soon" shows a Coming soon card.
 window.MIKEROSOFT_GAMES = [
   {
@@ -22,6 +24,7 @@ window.MIKEROSOFT_GAMES = [
     image: "img/bikesanity.webp",
     video: "video/bikesanity.mp4",
     accent: "#fbbf24",
+    exitLink: true,
     status: "live",
   },
   {
@@ -33,6 +36,7 @@ window.MIKEROSOFT_GAMES = [
     image: "img/dicemarvel.webp",
     video: "video/dicemarvel.mp4",
     accent: "#e7b84a",
+    exitLink: true,
     status: "live",
   },
   {
@@ -44,6 +48,7 @@ window.MIKEROSOFT_GAMES = [
     image: "img/tower-catch.webp",
     video: "video/tower-catch.mp4",
     accent: "#fb923c",
+    exitLink: true,
     status: "live",
   },
   {
@@ -55,6 +60,7 @@ window.MIKEROSOFT_GAMES = [
     image: "img/superwordcrush.webp",
     video: "video/superwordcrush.mp4",
     accent: "#f472b6",
+    exitLink: true,
     status: "live",
   },
 ];

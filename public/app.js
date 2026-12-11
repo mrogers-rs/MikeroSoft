@@ -120,7 +120,7 @@
       if (!v) return;
       const d = Math.abs(rel(i));
       if (d <= 1 && v.preload !== "auto") v.preload = "auto";
-      if (i === index && !document.hidden && !reduceMotion.matches) {
+      if (i === index && !document.hidden && !reduceMotion.matches && !playing) {
         const p = v.play();
         if (p) p.catch(() => {});
       } else if (!v.paused) {
@@ -136,18 +136,55 @@
     update();
   }
 
+  // Installed to the home screen, a link to another site opens in an in-app browser
+  // with its own toolbars. Instead, run the game full screen inside the launcher.
+  const player = document.getElementById("player");
+  const frame = document.getElementById("player-frame");
+  const exitBtn = document.getElementById("player-exit");
+  const installed = () => matchMedia("(display-mode: standalone)").matches
+    || matchMedia("(display-mode: fullscreen)").matches
+    || navigator.standalone === true;
+  let playing = null;
+
+  function openGame(g) {
+    playing = g;
+    frame.src = g.url;
+    // Games without their own "Return to MikeroSoft Games" link get a small home button.
+    exitBtn.hidden = g.exitLink === true;
+    player.hidden = false;
+    document.body.classList.add("in-game");
+    syncVideos();
+    frame.focus();
+  }
+
+  function closeGame() {
+    if (!playing) return;
+    playing = null;
+    player.hidden = true;
+    document.body.classList.remove("in-game");
+    frame.src = "about:blank";
+    syncVideos();
+  }
+  window.mikerosoftCloseGame = () => setTimeout(closeGame, 0);
+  exitBtn.addEventListener("click", closeGame);
+
   function launch() {
     const g = games[index];
     if (g.status !== "live") return;
     localStorage.setItem(STORE, g.id);
-    location.href = g.url;
+    if (installed()) openGame(g);
+    else location.href = g.url;
   }
 
-  play.addEventListener("click", () => localStorage.setItem(STORE, games[index].id));
+  play.addEventListener("click", (e) => {
+    localStorage.setItem(STORE, games[index].id);
+    if (installed() && games[index].status === "live") { e.preventDefault(); openGame(games[index]); }
+  });
   document.querySelector(".prev").addEventListener("click", () => go(index - 1));
   document.querySelector(".next").addEventListener("click", () => go(index + 1));
 
   document.addEventListener("keydown", (e) => {
+    if (playing) return;
     if (e.key === "ArrowLeft") { go(index - 1); e.preventDefault(); }
     else if (e.key === "ArrowRight") { go(index + 1); e.preventDefault(); }
     else if (e.key === "Enter" && (e.target === document.body || e.target === stage)) launch();

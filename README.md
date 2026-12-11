@@ -16,6 +16,9 @@ ffmpeg -ss START -to END -i recording.webm -an -vf "fps=30,scale=480:800,format=
 ffmpeg -i public/video/<id>.mp4 -frames:v 1 public/img/<id>.webp
 ```
 
+## Home-screen app
+Added to a phone's home screen, the launcher opens games full screen inside itself (in a frame) instead of handing off to the browser, so there are no browser toolbars. A game's "Return to MikeroSoft Games" link closes the frame. Games without that link get a small home button in the bottom-left corner: set `exitLink: true` in `games.js` once a game has its own link.
+
 ## Coming back from a game
 Link a game's exit button to `https://mikerosoftgames.pages.dev/#<id>` (for example `#arrowjong`) and the carousel opens on that game. Without a hash it opens on the last game played.
 
