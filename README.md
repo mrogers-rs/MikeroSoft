@@ -5,7 +5,16 @@ The home page for all MikeroSoft games: a 3D carousel you can swipe, drag, scrol
 Live: https://mikerosoftgames.pages.dev/
 
 ## Adding a game
-Edit `public/games.js`. Each entry has an `id`, `title`, `tagline`, `genre` chips, `url`, `image` (a portrait screenshot in `public/img/`, about 480x800), an `accent` colour, and `status` (`live` or `soon`).
+Edit `public/games.js`. Each entry has an `id`, `title`, `tagline`, `genre` chips, `url`, `video` (a short muted gameplay loop in `public/video/`, 480x800 H.264 MP4, about 10 seconds), `image` (the clip's first frame in `public/img/`, shown before it plays), an `accent` colour, and `status` (`live` or `soon`).
+
+Only the centre card plays its clip; the others show their still. Clips stay paused for visitors who ask for reduced motion.
+
+To make a clip from a screen recording:
+
+```sh
+ffmpeg -ss START -to END -i recording.webm -an -vf "fps=30,scale=480:800,format=yuv420p" -c:v libx264 -crf 27 -movflags +faststart public/video/<id>.mp4
+ffmpeg -i public/video/<id>.mp4 -frames:v 1 public/img/<id>.webp
+```
 
 ## Coming back from a game
 Link a game's exit button to `https://mikerosoftgames.pages.dev/#<id>` (for example `#arrowjong`) and the carousel opens on that game. Without a hash it opens on the last game played.

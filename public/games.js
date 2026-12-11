@@ -1,4 +1,5 @@
 // The game list for the carousel. To add a game, add an entry here.
+// image is the still shown before the clip plays; video is a short muted gameplay loop.
 // status: "live" shows a Play button; "soon" shows a Coming soon card.
 window.MIKEROSOFT_GAMES = [
   {
@@ -8,6 +9,7 @@ window.MIKEROSOFT_GAMES = [
     genre: ["Puzzle", "60 levels"],
     url: "https://arrowjong.pages.dev/",
     image: "img/arrowjong.webp",
+    video: "video/arrowjong.mp4",
     accent: "#a78bfa",
     status: "live",
   },
@@ -18,6 +20,7 @@ window.MIKEROSOFT_GAMES = [
     genre: ["Arcade", "One button"],
     url: "https://bikesanity.pages.dev/",
     image: "img/bikesanity.webp",
+    video: "video/bikesanity.mp4",
     accent: "#fbbf24",
     status: "live",
   },
@@ -28,6 +31,7 @@ window.MIKEROSOFT_GAMES = [
     genre: ["Dice", "Strategy"],
     url: "https://dicemarvel.pages.dev/",
     image: "img/dicemarvel.webp",
+    video: "video/dicemarvel.mp4",
     accent: "#e7b84a",
     status: "live",
   },
@@ -38,6 +42,7 @@ window.MIKEROSOFT_GAMES = [
     genre: ["Arcade", "Lander"],
     url: "https://tower-catch.pages.dev/",
     image: "img/tower-catch.webp",
+    video: "video/tower-catch.mp4",
     accent: "#fb923c",
     status: "live",
   },
@@ -48,6 +53,7 @@ window.MIKEROSOFT_GAMES = [
     genre: ["Word", "300 levels"],
     url: "https://superwordcrush.pages.dev/",
     image: "img/superwordcrush.webp",
+    video: "video/superwordcrush.mp4",
     accent: "#f472b6",
     status: "live",
   },

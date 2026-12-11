@@ -27,11 +27,24 @@
       el.innerHTML = `<div><div class="big"></div><span class="badge">Coming soon</span></div>`;
       el.querySelector(".big").textContent = g.title;
     } else {
-      const img = document.createElement("img");
-      img.src = g.image; img.alt = ""; img.draggable = false;
+      let media;
+      if (g.video) {
+        media = document.createElement("video");
+        media.muted = true; media.defaultMuted = true;
+        media.loop = true; media.playsInline = true;
+        media.setAttribute("muted", ""); media.setAttribute("playsinline", "");
+        media.preload = "none";
+        media.poster = g.image;
+        media.src = g.video;
+        media.disablePictureInPicture = true;
+        media.setAttribute("aria-hidden", "true");
+      } else {
+        media = document.createElement("img");
+        media.src = g.image; media.alt = ""; media.draggable = false;
+      }
       const label = document.createElement("div");
       label.className = "label"; label.textContent = g.title;
-      el.append(img, label);
+      el.append(media, label);
     }
     el.addEventListener("click", () => {
       if (moved) return;
@@ -96,7 +109,27 @@
     [...dots.children].forEach((d, i) => d.classList.toggle("active", i === index));
     history.replaceState(null, "", "#" + g.id);
     layout();
+    syncVideos();
   }
+
+  // Only the centre card plays; its neighbours preload so swiping feels instant.
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  function syncVideos() {
+    cards.forEach((el, i) => {
+      const v = el.querySelector("video");
+      if (!v) return;
+      const d = Math.abs(rel(i));
+      if (d <= 1 && v.preload !== "auto") v.preload = "auto";
+      if (i === index && !document.hidden && !reduceMotion.matches) {
+        const p = v.play();
+        if (p) p.catch(() => {});
+      } else if (!v.paused) {
+        v.pause();
+      }
+    });
+  }
+  document.addEventListener("visibilitychange", syncVideos);
+  reduceMotion.addEventListener?.("change", syncVideos);
 
   function go(i) {
     index = ((i % n) + n) % n;
