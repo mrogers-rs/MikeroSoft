@@ -75,4 +75,16 @@ window.MIKEROSOFT_GAMES = [
     exitLink: true,
     status: "live",
   },
+  {
+    id: "retromania",
+    title: "RetroMania",
+    tagline: "Tilt, fire, and blast 80 waves of rogue gadgets.",
+    genre: ["Arcade", "80 waves"],
+    url: "https://retromania.pages.dev/",
+    image: "img/retromania.webp",
+    video: "video/retromania.mp4",
+    accent: "#ffd23a",
+    exitLink: true,
+    status: "live",
+  },
 ];
