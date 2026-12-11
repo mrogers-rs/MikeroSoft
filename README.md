@@ -17,10 +17,21 @@ ffmpeg -i public/video/<id>.mp4 -frames:v 1 public/img/<id>.webp
 ```
 
 ## Home-screen app
-Added to a phone's home screen, the launcher opens games full screen inside itself (in a frame) instead of handing off to the browser, so there are no browser toolbars. A game's "Return to MikeroSoft Games" link closes the frame. Games without that link get a small home button in the bottom-left corner: set `exitLink: true` in `games.js` once a game has its own link.
+Added to a phone's home screen, the launcher opens games full screen inside itself (in a frame) instead of handing off to the browser, so there are no browser toolbars. A game's return icon closes the frame. Games without one get a small home button in the bottom-left corner: set `exitLink: true` in `games.js` once a game has its own icon.
 
 ## Coming back from a game
-Link a game's exit button to `https://mikerosoftgames.pages.dev/#<id>` (for example `#arrowjong`) and the carousel opens on that game. Without a hash it opens on the last game played.
+Every game shows the same return icon in its bottom-left corner: `public/mikerosoft-home.svg`, the MikeroSoft icon with a back-arrow badge. Copy that file into a new game and add:
+
+```html
+<a class="ms-home" href="https://mikerosoftgames.pages.dev/#<id>" aria-label="Return to MikeroSoft Games" title="Return to MikeroSoft Games"><img src="mikerosoft-home.svg" alt=""></a>
+```
+
+```css
+.ms-home { position: absolute; left: calc(12px + env(safe-area-inset-left, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 20; display: block; width: 52px; height: 52px; filter: drop-shadow(0 4px 10px rgba(0,0,0,.45)); }
+.ms-home img { display: block; width: 100%; height: 100%; }
+```
+
+Link a game's return icon to `https://mikerosoftgames.pages.dev/#<id>` (for example `#arrowjong`) and the carousel opens on that game. Without a hash it opens on the last game played.
 
 ## Deploy
 Static site in `public/`, no build step. Cloudflare Pages deploys every push to `main`.

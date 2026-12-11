@@ -149,7 +149,7 @@
   function openGame(g) {
     playing = g;
     frame.src = g.url;
-    // Games without their own "Return to MikeroSoft Games" link get a small home button.
+    // Games without their own return icon get a small home button.
     exitBtn.hidden = g.exitLink === true;
     player.hidden = false;
     document.body.classList.add("in-game");

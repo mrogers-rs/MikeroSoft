@@ -1,6 +1,6 @@
 // The game list for the carousel. To add a game, add an entry here.
 // image is the still shown before the clip plays; video is a short muted gameplay loop.
-// exitLink: true when the game has its own "Return to MikeroSoft Games" link;
+// exitLink: true when the game has its own return icon (mikerosoft-home.svg, bottom-left);
 // otherwise the home-screen app shows a small home button over the game.
 // status: "live" shows a Play button; "soon" shows a Coming soon card.
 window.MIKEROSOFT_GAMES = [
@@ -13,6 +13,7 @@ window.MIKEROSOFT_GAMES = [
     image: "img/arrowjong.webp",
     video: "video/arrowjong.mp4",
     accent: "#a78bfa",
+    exitLink: true,
     status: "live",
   },
   {
