@@ -78,8 +78,8 @@ window.MIKEROSOFT_GAMES = [
   {
     id: "retromania",
     title: "RetroMania",
-    tagline: "Tilt, fire, and blast 80 waves of rogue gadgets.",
-    genre: ["Arcade", "80 waves"],
+    tagline: "Tilt, fire, and groan at dad jokes across 107 waves of rogue gadgets.",
+    genre: ["Arcade", "107 waves"],
     url: "https://retromania.pages.dev/",
     image: "img/retromania.webp",
     video: "video/retromania.mp4",
