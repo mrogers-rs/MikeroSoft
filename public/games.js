@@ -1,5 +1,7 @@
 // The game list for the carousel. To add a game, add an entry here.
 // image is the still shown before the clip plays; video is a short muted gameplay loop.
+// tilt: true when the game steers by tilting the phone; the launcher asks for motion
+// permission and passes the readings in (see app.js).
 // exitLink: true when the game has its own return icon (mikerosoft-home.svg, bottom-left);
 // otherwise the home-screen app shows a small home button over the game.
 // status: "live" shows a Play button; "soon" shows a Coming soon card.
@@ -61,6 +63,31 @@ window.MIKEROSOFT_GAMES = [
     image: "img/superwordcrush.webp",
     video: "video/superwordcrush.mp4",
     accent: "#f472b6",
+    exitLink: true,
+    status: "live",
+  },
+  {
+    id: "swipeball",
+    title: "SwipeBall",
+    tagline: "Swipe to kick field goals past drones, rushers and lasers.",
+    genre: ["Sports", "3D"],
+    url: "https://swipeball.pages.dev/",
+    image: "img/swipeball.webp",
+    video: "video/swipeball.mp4",
+    accent: "#ffc53d",
+    exitLink: true,
+    status: "live",
+  },
+  {
+    id: "retromania",
+    title: "RetroMania",
+    tagline: "Tilt, fire, and groan at dad jokes across 107 waves of rogue gadgets.",
+    genre: ["Arcade", "107 waves"],
+    url: "https://retromania.pages.dev/",
+    tilt: true,
+    image: "img/retromania.webp",
+    video: "video/retromania.mp4",
+    accent: "#ffd23a",
     exitLink: true,
     status: "live",
   },
