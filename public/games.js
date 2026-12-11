@@ -63,4 +63,16 @@ window.MIKEROSOFT_GAMES = [
     exitLink: true,
     status: "live",
   },
+  {
+    id: "swipeball",
+    title: "SwipeBall",
+    tagline: "Swipe to kick field goals past drones, rushers and lasers.",
+    genre: ["Sports", "3D"],
+    url: "https://swipeball.pages.dev/",
+    image: "img/swipeball.webp",
+    video: "video/swipeball.mp4",
+    accent: "#ffc53d",
+    exitLink: true,
+    status: "live",
+  },
 ];
