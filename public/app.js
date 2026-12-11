@@ -146,8 +146,33 @@
     || navigator.standalone === true;
   let playing = null;
 
+  // Motion sensors. iPhone Safari only lets the top-level page ask for motion permission,
+  // so a game in the frame can't. For games marked tilt: true, the launcher asks when Play
+  // is tapped and forwards the readings to the game with postMessage.
+  let tiltListening = false;
+  function relayTilt(e) {
+    if (!playing || !playing.tilt || e.beta === null || e.gamma === null) return;
+    try {
+      frame.contentWindow.postMessage({ type: "mikerosoft:orientation", beta: e.beta, gamma: e.gamma }, new URL(playing.url).origin);
+    } catch (err) { /* frame not ready yet */ }
+  }
+  function startTilt() {
+    const listen = () => {
+      if (tiltListening) return;
+      tiltListening = true;
+      window.addEventListener("deviceorientation", relayTilt);
+    };
+    const DOE = window.DeviceOrientationEvent;
+    if (!DOE) return;
+    // Must be called during the tap, before anything else is awaited.
+    if (typeof DOE.requestPermission === "function") {
+      DOE.requestPermission().then((r) => { if (r === "granted") listen(); }).catch(() => {});
+    } else listen();
+  }
+
   function openGame(g) {
     playing = g;
+    if (g.tilt) startTilt();
     frame.src = g.url;
     // Games without their own "Return to MikeroSoft Games" link get a small home button.
     exitBtn.hidden = g.exitLink === true;

@@ -1,5 +1,7 @@
 // The game list for the carousel. To add a game, add an entry here.
 // image is the still shown before the clip plays; video is a short muted gameplay loop.
+// tilt: true when the game steers by tilting the phone; the launcher asks for motion
+// permission and passes the readings in (see app.js).
 // exitLink: true when the game has its own "Return to MikeroSoft Games" link;
 // otherwise the home-screen app shows a small home button over the game.
 // status: "live" shows a Play button; "soon" shows a Coming soon card.
@@ -81,6 +83,7 @@ window.MIKEROSOFT_GAMES = [
     tagline: "Tilt, fire, and groan at dad jokes across 107 waves of rogue gadgets.",
     genre: ["Arcade", "107 waves"],
     url: "https://retromania.pages.dev/",
+    tilt: true,
     image: "img/retromania.webp",
     video: "video/retromania.mp4",
     accent: "#ffd23a",
