@@ -45,7 +45,7 @@ body {
   display: flex; align-items: center; justify-content: center; gap: 12px;
   padding: max(20px, env(safe-area-inset-top)) 16px 4px;
 }
-.logo { width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 6px 24px #8b5cf655; }
+.logo { width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 6px 24px #8b5cf655; }
 .brand h1 { margin: 0; font-size: clamp(1.5rem, 5vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; }
 .mikero { color: var(--ink); }
 .soft { background: linear-gradient(90deg, #a78bfa, #ec4899); -webkit-background-clip: text; background-clip: text; color: transparent; }
