@@ -103,4 +103,16 @@ window.MIKEROSOFT_GAMES = [
     exitLink: true,
     status: "live",
   },
+  {
+    id: "backroad-bandits",
+    title: "Backroad Bandits",
+    tagline: "Classic 4x4s, rival trucks, big air and a stadium showdown.",
+    genre: ["Racing", "3D", "18 levels"],
+    url: "https://classictruckrace.pages.dev/",
+    image: "img/backroad-bandits.webp",
+    video: "video/backroad-bandits.mp4",
+    accent: "#e8742e",
+    exitLink: true,
+    status: "live",
+  },
 ];
