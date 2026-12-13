@@ -219,6 +219,23 @@
     syncVideos();
   }
   window.mikerosoftCloseGame = () => setTimeout(closeGame, 0);
+
+  // Save relay. iPhones don't keep a framed game's storage between launches of the home-screen app,
+  // so a game can keep its save here instead: it posts { type: "mikerosoft:save", game: <id>, data: <string> }
+  // after each change, and { type: "mikerosoft:load", game: <id> } at start-up, which is answered with
+  // { type: "mikerosoft:data", game, data }. Only the game that is open, from its own origin, is answered.
+  window.addEventListener("message", (e) => {
+    const d = e.data;
+    if (!playing || !d || typeof d !== "object" || e.source !== frame.contentWindow || d.game !== playing.id) return;
+    let origin;
+    try { origin = new URL(playing.url).origin; } catch (err) { return; }
+    if (e.origin !== origin) return;
+    const key = "mikerosoft:save:" + playing.id;
+    try {
+      if (d.type === "mikerosoft:save" && typeof d.data === "string" && d.data.length < 2000000) localStorage.setItem(key, d.data);
+      else if (d.type === "mikerosoft:load") e.source.postMessage({ type: "mikerosoft:data", game: playing.id, data: localStorage.getItem(key) }, origin);
+    } catch (err) { /* storage full or blocked: the game keeps its own copy */ }
+  });
   exitBtn.addEventListener("click", closeGame);
 
   function launch() {

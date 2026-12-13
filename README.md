@@ -21,6 +21,9 @@ Added to a phone's home screen, the launcher opens games full screen inside itse
 
 Sound on iPhone: the silent switch mutes web audio unless the page plays as media, and a game in the frame can't change that itself. When Play is tapped, the launcher sets `navigator.audioSession.type = "playback"` and loops a silent clip while the game is open, so games are heard. Games should still start their own audio from a tap.
 
+## Saves inside the launcher
+iPhones don't keep a framed game's storage between launches of the home-screen app, so a game played there would forget its progress. The launcher keeps a copy for it. The game posts `{ type: "mikerosoft:save", game: "<id>", data: "<string>" }` to `https://mikerosoftgames.pages.dev` after each change, and `{ type: "mikerosoft:load", game: "<id>" }` at start-up; the launcher answers with `{ type: "mikerosoft:data", game, data }` (`data` is null if there is no save). Only the open game, from its own origin, is answered. The game should keep using whichever copy is newer. Lady Elaine's 7s does this.
+
 ## Tilt games
 iPhone Safari only lets the top-level page ask for motion-sensor permission, so a game running in the launcher's frame can't ask for it. Set `tilt: true` on a game in `games.js`, and the launcher asks when Play is tapped. It then forwards each reading to the game frame as a message: `{ type: "mikerosoft:orientation", beta, gamma }`. The game should listen for `message` events from `https://mikerosoftgames.pages.dev` and treat that data like a `deviceorientation` event. The frame also allows `accelerometer` and `gyroscope`, so on Android a game can read the sensors directly.
 
