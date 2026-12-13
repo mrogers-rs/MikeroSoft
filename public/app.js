@@ -170,7 +170,34 @@
     } else listen();
   }
 
+  // iPhones mute web audio when the silent switch is on unless the page plays as media.
+  // A game in the frame can't change that on its own, so the launcher does it on the Play tap:
+  // it asks for media playback and loops a silent clip while a game is open.
+  let keepAudio = null;
+  function silentClip() {
+    const rate = 8000, n = rate / 2, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+    const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    w(0, "RIFF"); v.setUint32(4, 36 + n, true); w(8, "WAVE"); w(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, rate, true); v.setUint32(28, rate, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, "data"); v.setUint32(40, n, true);
+    for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+    return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+  }
+  function startGameAudio() {
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+    try {
+      if (!keepAudio) {
+        keepAudio = document.createElement("audio");
+        keepAudio.src = silentClip(); keepAudio.loop = true;
+        keepAudio.setAttribute("playsinline", ""); keepAudio.setAttribute("x-webkit-airplay", "deny");
+      }
+      const p = keepAudio.play(); if (p) p.catch(() => {});
+    } catch (e) {}
+  }
+  function stopGameAudio() { if (keepAudio) keepAudio.pause(); }
+  document.addEventListener("visibilitychange", () => { if (!keepAudio || !playing) return; if (document.hidden) keepAudio.pause(); else startGameAudio(); });
+
   function openGame(g) {
+    startGameAudio();
     playing = g;
     if (g.tilt) startTilt();
     frame.src = g.url;
@@ -188,6 +215,7 @@
     player.hidden = true;
     document.body.classList.remove("in-game");
     frame.src = "about:blank";
+    stopGameAudio();
     syncVideos();
   }
   window.mikerosoftCloseGame = () => setTimeout(closeGame, 0);
