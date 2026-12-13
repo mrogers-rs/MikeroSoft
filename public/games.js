@@ -91,4 +91,16 @@ window.MIKEROSOFT_GAMES = [
     exitLink: true,
     status: "live",
   },
+  {
+    id: "ladyelainesevens",
+    title: "Lady Elaine's 7s",
+    tagline: "Sassy Vegas slots built on sevens, hosted by Lady Elaine.",
+    genre: ["Slots", "9 machines"],
+    url: "https://ladyelainesevens.pages.dev/",
+    image: "img/ladyelainesevens.webp",
+    video: "video/ladyelainesevens.mp4",
+    accent: "#ff3d8b",
+    exitLink: true,
+    status: "live",
+  },
 ];
