@@ -115,4 +115,16 @@ window.MIKEROSOFT_GAMES = [
     exitLink: true,
     status: "live",
   },
+  {
+    id: "fifteentwofever",
+    title: "Fifteen-Two Fever",
+    tagline: "Plays like Yahtzee, scores like cribbage. Call your shot on the cut.",
+    genre: ["Cards", "Solitaire", "Leaderboard"],
+    url: "https://fifteentwofever.pages.dev/",
+    image: "img/fifteentwofever.webp",
+    video: "video/fifteentwofever.mp4",
+    accent: "#e3a82b",
+    exitLink: true,
+    status: "live",
+  },
 ];
