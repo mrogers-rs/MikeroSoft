@@ -130,8 +130,8 @@ window.MIKEROSOFT_GAMES = [
   {
     id: "prostreetfootball",
     title: "Pro Street Football",
-    tagline: "5 on 5, no refs. Juke, spin and take it to the house.",
-    genre: ["Sports", "Arcade"],
+    tagline: "3D street football. 5 on 5, no refs, take it to the house.",
+    genre: ["Sports", "3D"],
     url: "https://prostreetfootball.pages.dev/",
     image: "img/prostreetfootball.webp",
     video: "video/prostreetfootball.mp4",
