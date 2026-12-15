@@ -63,4 +63,16 @@ window.MIKEROSOFT_GAMES = [
     exitLink: true,
     status: "live",
   },
+  {
+    id: "prostreetfootball",
+    title: "Pro Street Football",
+    tagline: "5 on 5, no refs. Juke, spin and take it to the house.",
+    genre: ["Sports", "Arcade"],
+    url: "https://prostreetfootball.pages.dev/",
+    image: "img/prostreetfootball.webp",
+    video: "video/prostreetfootball.mp4",
+    accent: "#ff7a1a",
+    exitLink: true,
+    status: "live",
+  },
 ];
