@@ -146,10 +146,62 @@
     || navigator.standalone === true;
   let playing = null;
 
+  // Motion sensors. iPhone Safari only lets the top-level page ask for motion permission,
+  // so a game in the frame can't. For games marked tilt: true, the launcher asks when Play
+  // is tapped and forwards the readings to the game with postMessage.
+  let tiltListening = false;
+  function relayTilt(e) {
+    if (!playing || !playing.tilt || e.beta === null || e.gamma === null) return;
+    try {
+      frame.contentWindow.postMessage({ type: "mikerosoft:orientation", beta: e.beta, gamma: e.gamma }, new URL(playing.url).origin);
+    } catch (err) { /* frame not ready yet */ }
+  }
+  function startTilt() {
+    const listen = () => {
+      if (tiltListening) return;
+      tiltListening = true;
+      window.addEventListener("deviceorientation", relayTilt);
+    };
+    const DOE = window.DeviceOrientationEvent;
+    if (!DOE) return;
+    // Must be called during the tap, before anything else is awaited.
+    if (typeof DOE.requestPermission === "function") {
+      DOE.requestPermission().then((r) => { if (r === "granted") listen(); }).catch(() => {});
+    } else listen();
+  }
+
+  // iPhones mute web audio when the silent switch is on unless the page plays as media.
+  // A game in the frame can't change that on its own, so the launcher does it on the Play tap:
+  // it asks for media playback and loops a silent clip while a game is open.
+  let keepAudio = null;
+  function silentClip() {
+    const rate = 8000, n = rate / 2, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+    const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    w(0, "RIFF"); v.setUint32(4, 36 + n, true); w(8, "WAVE"); w(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, rate, true); v.setUint32(28, rate, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, "data"); v.setUint32(40, n, true);
+    for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+    return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+  }
+  function startGameAudio() {
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+    try {
+      if (!keepAudio) {
+        keepAudio = document.createElement("audio");
+        keepAudio.src = silentClip(); keepAudio.loop = true;
+        keepAudio.setAttribute("playsinline", ""); keepAudio.setAttribute("x-webkit-airplay", "deny");
+      }
+      const p = keepAudio.play(); if (p) p.catch(() => {});
+    } catch (e) {}
+  }
+  function stopGameAudio() { if (keepAudio) keepAudio.pause(); }
+  document.addEventListener("visibilitychange", () => { if (!keepAudio || !playing) return; if (document.hidden) keepAudio.pause(); else startGameAudio(); });
+
   function openGame(g) {
+    startGameAudio();
     playing = g;
+    if (g.tilt) startTilt();
     frame.src = g.url;
-    // Games without their own "Return to MikeroSoft Games" link get a small home button.
+    // Games without their own return icon get a small home button.
     exitBtn.hidden = g.exitLink === true;
     player.hidden = false;
     document.body.classList.add("in-game");
@@ -163,9 +215,27 @@
     player.hidden = true;
     document.body.classList.remove("in-game");
     frame.src = "about:blank";
+    stopGameAudio();
     syncVideos();
   }
   window.mikerosoftCloseGame = () => setTimeout(closeGame, 0);
+
+  // Save relay. iPhones don't keep a framed game's storage between launches of the home-screen app,
+  // so a game can keep its save here instead: it posts { type: "mikerosoft:save", game: <id>, data: <string> }
+  // after each change, and { type: "mikerosoft:load", game: <id> } at start-up, which is answered with
+  // { type: "mikerosoft:data", game, data }. Only the game that is open, from its own origin, is answered.
+  window.addEventListener("message", (e) => {
+    const d = e.data;
+    if (!playing || !d || typeof d !== "object" || e.source !== frame.contentWindow || d.game !== playing.id) return;
+    let origin;
+    try { origin = new URL(playing.url).origin; } catch (err) { return; }
+    if (e.origin !== origin) return;
+    const key = "mikerosoft:save:" + playing.id;
+    try {
+      if (d.type === "mikerosoft:save" && typeof d.data === "string" && d.data.length < 2000000) localStorage.setItem(key, d.data);
+      else if (d.type === "mikerosoft:load") e.source.postMessage({ type: "mikerosoft:data", game: playing.id, data: localStorage.getItem(key) }, origin);
+    } catch (err) { /* storage full or blocked: the game keeps its own copy */ }
+  });
   exitBtn.addEventListener("click", closeGame);
 
   function launch() {

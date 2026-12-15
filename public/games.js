@@ -1,6 +1,8 @@
 // The game list for the carousel. To add a game, add an entry here.
 // image is the still shown before the clip plays; video is a short muted gameplay loop.
-// exitLink: true when the game has its own "Return to MikeroSoft Games" link;
+// tilt: true when the game steers by tilting the phone; the launcher asks for motion
+// permission and passes the readings in (see app.js).
+// exitLink: true when the game has its own return icon (mikerosoft-home.svg, bottom-left);
 // otherwise the home-screen app shows a small home button over the game.
 // status: "live" shows a Play button; "soon" shows a Coming soon card.
 window.MIKEROSOFT_GAMES = [
@@ -13,6 +15,7 @@ window.MIKEROSOFT_GAMES = [
     image: "img/arrowjong.webp",
     video: "video/arrowjong.mp4",
     accent: "#a78bfa",
+    exitLink: true,
     status: "live",
   },
   {
@@ -60,6 +63,67 @@ window.MIKEROSOFT_GAMES = [
     image: "img/superwordcrush.webp",
     video: "video/superwordcrush.mp4",
     accent: "#f472b6",
+    exitLink: true,
+    status: "live",
+  },
+  {
+    id: "swipeball",
+    title: "SwipeBall",
+    tagline: "Swipe to kick field goals past drones, rushers and lasers.",
+    genre: ["Sports", "3D"],
+    url: "https://swipeball.pages.dev/",
+    image: "img/swipeball.webp",
+    video: "video/swipeball.mp4",
+    accent: "#ffc53d",
+    exitLink: true,
+    status: "live",
+  },
+  {
+    id: "retromania",
+    title: "RetroMania",
+    tagline: "Tilt, fire, and groan at dad jokes across 107 waves of rogue gadgets.",
+    genre: ["Arcade", "107 waves"],
+    url: "https://retromania.pages.dev/",
+    tilt: true,
+    image: "img/retromania.webp",
+    video: "video/retromania.mp4",
+    accent: "#ffd23a",
+    exitLink: true,
+    status: "live",
+  },
+  {
+    id: "ladyelainesevens",
+    title: "Lady Elaine's 7s",
+    tagline: "Sassy Vegas slots built on sevens, hosted by Lady Elaine.",
+    genre: ["Slots", "10 machines"],
+    url: "https://ladyelainesevens.pages.dev/",
+    image: "img/ladyelainesevens.webp",
+    video: "video/ladyelainesevens.mp4",
+    accent: "#ff3d8b",
+    exitLink: true,
+    status: "live",
+  },
+  {
+    id: "backroad-bandits",
+    title: "Backroad Bandits",
+    tagline: "Classic 4x4s, rival trucks, big air and a stadium showdown.",
+    genre: ["Racing", "3D", "18 levels"],
+    url: "https://classictruckrace.pages.dev/",
+    image: "img/backroad-bandits.webp",
+    video: "video/backroad-bandits.mp4",
+    accent: "#e8742e",
+    exitLink: true,
+    status: "live",
+  },
+  {
+    id: "fifteentwofever",
+    title: "Fifteen-Two Fever",
+    tagline: "Plays like Yahtzee, scores like cribbage. Pick your cut, or let Papa Doc.",
+    genre: ["Cards", "Solitaire", "Leaderboard"],
+    url: "https://fifteentwofever.pages.dev/",
+    image: "img/fifteentwofever.webp",
+    video: "video/fifteentwofever.mp4",
+    accent: "#e3a82b",
     exitLink: true,
     status: "live",
   },
