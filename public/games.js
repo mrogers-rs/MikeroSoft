@@ -118,7 +118,7 @@ window.MIKEROSOFT_GAMES = [
   {
     id: "fifteentwofever",
     title: "Fifteen-Two Fever",
-    tagline: "Plays like Yahtzee, scores like cribbage. Call your shot on the cut.",
+    tagline: "Plays like Yahtzee, scores like cribbage. Pick your cut, or let Papa Doc.",
     genre: ["Cards", "Solitaire", "Leaderboard"],
     url: "https://fifteentwofever.pages.dev/",
     image: "img/fifteentwofever.webp",
