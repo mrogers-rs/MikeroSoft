@@ -138,4 +138,16 @@ window.MIKEROSOFT_GAMES = [
     exitLink: true,
     status: "live",
   },
+  {
+    id: "atvracer",
+    title: "ATV Racer",
+    tagline: "Throttle the dirt, load the jumps, land the backflip.",
+    genre: ["Racing", "3D", "Tricks"],
+    url: "https://atvracer.pages.dev/",
+    image: "img/atvracer.webp",
+    video: "video/atvracer.mp4",
+    accent: "#ff5a45",
+    exitLink: true,
+    status: "live",
+  },
 ];
