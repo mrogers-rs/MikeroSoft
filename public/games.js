@@ -162,4 +162,16 @@ window.MIKEROSOFT_GAMES = [
     exitLink: true,
     status: "live",
   },
+  {
+    id: "dronewarfare",
+    title: "DroneWarfare",
+    tagline: "Fly a drone over your own street and bomb the rogue machines.",
+    genre: ["Action", "3D", "Real places"],
+    url: "https://dronewarfare.pages.dev/",
+    image: "img/dronewarfare.webp",
+    video: "video/dronewarfare.mp4",
+    accent: "#ff7a1a",
+    exitLink: true,
+    status: "live",
+  },
 ];
