@@ -150,4 +150,16 @@ window.MIKEROSOFT_GAMES = [
     exitLink: true,
     status: "live",
   },
+  {
+    id: "sasquatch",
+    title: "Sasquatch Simulator",
+    tagline: "Terrifying. Huggable. Gassy. Go be the legend of Pine Hollow.",
+    genre: ["Sandbox", "3D", "12 missions"],
+    url: "https://sasquatchsimulator.pages.dev/",
+    image: "img/sasquatch.webp",
+    video: "video/sasquatch.mp4",
+    accent: "#ff7a2a",
+    exitLink: true,
+    status: "live",
+  },
 ];
