@@ -165,8 +165,8 @@ window.MIKEROSOFT_GAMES = [
   {
     id: "dronewarfare",
     title: "DroneWarfare",
-    tagline: "Fly a drone over your own street and bomb the rogue machines.",
-    genre: ["Action", "3D", "Real places"],
+    tagline: "Take back three gothic cities from the machines, one night at a time.",
+    genre: ["Action", "3D", "Missions"],
     url: "https://dronewarfare.pages.dev/",
     image: "img/dronewarfare.webp",
     video: "video/dronewarfare.mp4",

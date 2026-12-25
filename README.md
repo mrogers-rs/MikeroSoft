@@ -29,9 +29,6 @@ The easy way: copy `mikerosoft-save.js` from any MikeroSoft game into the new ga
 ## Tilt games
 iPhone Safari only lets the top-level page ask for motion-sensor permission, so a game running in the launcher's frame can't ask for it. Set `tilt: true` on a game in `games.js`, and the launcher asks when Play is tapped. It then forwards each reading to the game frame as a message: `{ type: "mikerosoft:orientation", beta, gamma }`. The game should listen for `message` events from `https://mikerosoftgames.pages.dev` and treat that data like a `deviceorientation` event. The frame also allows `accelerometer` and `gyroscope`, so on Android a game can read the sensors directly.
 
-## GPS games
-The frame also allows `geolocation`, so a game can ask for the player's position. DroneWarfare uses it to start at your location.
-
 ## Coming back from a game
 Every game shows the same return icon in its bottom-left corner on every screen, including during play: `public/mikerosoft-home.svg`, the MikeroSoft icon with a back-arrow badge. Copy that file into a new game, add this once at the end of `<body>`, and leave room for it beside any bottom-left controls:
 
