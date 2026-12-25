@@ -213,6 +213,8 @@
     }
     // Games without their own return icon get a small home button.
     exitBtn.hidden = g.exitLink === true;
+    exitBtn.style.setProperty("--home-top", g.homeTop ? g.homeTop + "px" : "");
+    exitBtn.classList.toggle("top", !!g.homeTop);
     player.hidden = false;
     document.body.classList.add("in-game");
     syncVideos();

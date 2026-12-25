@@ -19,7 +19,7 @@ ffmpeg -i public/video/<id>.mp4 -frames:v 1 public/img/<id>.webp
 ## Home-screen app
 Added to a phone's home screen, the launcher opens games full screen inside itself (in a frame) instead of handing off to the browser, so there are no browser toolbars. A game's return icon closes the frame. Games without one get a small home button in the bottom-left corner: set `exitLink: true` in `games.js` once a game has its own icon.
 
-A game without `exitLink: true` (a guest game on someone else's site, such as Last Chair) opens in that frame in ordinary browsers too, so it always has the home button. The browser's Back button also closes it. The game's site must allow framing.
+A game without `exitLink: true` (a guest game on someone else's site, such as Last Chair) opens in that frame in ordinary browsers too, so it always has the home button. The browser's Back button also closes it. The game's site must allow framing. If the button gets in the way at the bottom left, set `homeTop` to a number of pixels to put it at the top left instead.
 
 Sound on iPhone: the silent switch mutes web audio unless the page plays as media, and a game in the frame can't change that itself. When Play is tapped, the launcher sets `navigator.audioSession.type = "playback"` and loops a silent clip while the game is open, so games are heard. Games should still start their own audio from a tap.
 
