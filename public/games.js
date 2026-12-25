@@ -3,7 +3,8 @@
 // tilt: true when the game steers by tilting the phone; the launcher asks for motion
 // permission and passes the readings in (see app.js).
 // exitLink: true when the game has its own return icon (mikerosoft-home.svg, bottom-left);
-// otherwise the home-screen app shows a small home button over the game.
+// otherwise the launcher runs the game in a frame with a small home button over it.
+// homeTop: puts that home button at the top left, this many pixels down, instead of bottom left.
 // status: "live" shows a Play button; "soon" shows a Coming soon card.
 window.MIKEROSOFT_GAMES = [
   {
@@ -160,6 +161,18 @@ window.MIKEROSOFT_GAMES = [
     video: "video/sasquatch.mp4",
     accent: "#ff7a2a",
     exitLink: true,
+    status: "live",
+  },
+  {
+    id: "last-chair",
+    title: "Last Chair",
+    tagline: "Ski, spin and flip your way down. Then outrun the sasquatch.",
+    genre: ["Arcade", "3D", "Skiing"],
+    url: "https://last-chair.hammarjw.workers.dev/",
+    image: "img/last-chair.webp",
+    video: "video/last-chair.mp4",
+    accent: "#e8553a",
+    homeTop: 88,
     status: "live",
   },
   {

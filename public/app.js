@@ -144,7 +144,11 @@
   const installed = () => matchMedia("(display-mode: standalone)").matches
     || matchMedia("(display-mode: fullscreen)").matches
     || navigator.standalone === true;
+  // A game without its own return icon always runs in the frame, in a browser too,
+  // so the launcher can put its home button over it.
+  const framed = (g) => installed() || g.exitLink !== true;
   let playing = null;
+  let backCloses = false; // a history entry was added, so the browser's Back button closes the game
 
   // Motion sensors. iPhone Safari only lets the top-level page ask for motion permission,
   // so a game in the frame can't. For games marked tilt: true, the launcher asks when Play
@@ -200,9 +204,17 @@
     startGameAudio();
     playing = g;
     if (g.tilt) startTilt();
-    frame.src = g.url;
+    if (installed()) frame.src = g.url;
+    else {
+      // replace() keeps the game out of the history, so one Back press returns to the carousel.
+      history.pushState({ game: g.id }, "");
+      backCloses = true;
+      frame.contentWindow.location.replace(g.url);
+    }
     // Games without their own return icon get a small home button.
     exitBtn.hidden = g.exitLink === true;
+    exitBtn.style.setProperty("--home-top", g.homeTop ? g.homeTop + "px" : "");
+    exitBtn.classList.toggle("top", !!g.homeTop);
     player.hidden = false;
     document.body.classList.add("in-game");
     syncVideos();
@@ -214,7 +226,8 @@
     playing = null;
     player.hidden = true;
     document.body.classList.remove("in-game");
-    frame.src = "about:blank";
+    if (backCloses) { backCloses = false; frame.contentWindow.location.replace("about:blank"); }
+    else frame.src = "about:blank";
     stopGameAudio();
     syncVideos();
   }
@@ -236,19 +249,21 @@
       else if (d.type === "mikerosoft:load") e.source.postMessage({ type: "mikerosoft:data", game: playing.id, data: localStorage.getItem(key) }, origin);
     } catch (err) { /* storage full or blocked: the game keeps its own copy */ }
   });
-  exitBtn.addEventListener("click", closeGame);
+  exitBtn.addEventListener("click", () => { if (backCloses) history.back(); else closeGame(); });
+  window.addEventListener("popstate", () => { if (backCloses) closeGame(); });
 
   function launch() {
     const g = games[index];
     if (g.status !== "live") return;
     localStorage.setItem(STORE, g.id);
-    if (installed()) openGame(g);
+    if (framed(g)) openGame(g);
     else location.href = g.url;
   }
 
   play.addEventListener("click", (e) => {
     localStorage.setItem(STORE, games[index].id);
-    if (installed() && games[index].status === "live") { e.preventDefault(); openGame(games[index]); }
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return; // open in a new tab
+    if (framed(games[index]) && games[index].status === "live") { e.preventDefault(); openGame(games[index]); }
   });
   document.querySelector(".prev").addEventListener("click", () => go(index - 1));
   document.querySelector(".next").addEventListener("click", () => go(index + 1));
