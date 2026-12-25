@@ -175,4 +175,16 @@ window.MIKEROSOFT_GAMES = [
     homeTop: 88,
     status: "live",
   },
+  {
+    id: "dronewarfare",
+    title: "DroneWarfare",
+    tagline: "Take back three gothic cities from the machines, one night at a time.",
+    genre: ["Action", "3D", "Missions"],
+    url: "https://dronewarfare.pages.dev/",
+    image: "img/dronewarfare.webp",
+    video: "video/dronewarfare.mp4",
+    accent: "#ff7a1a",
+    exitLink: true,
+    status: "live",
+  },
 ];
