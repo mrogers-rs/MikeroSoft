@@ -162,4 +162,15 @@ window.MIKEROSOFT_GAMES = [
     exitLink: true,
     status: "live",
   },
+  {
+    id: "last-chair",
+    title: "Last Chair",
+    tagline: "Ski, spin and flip your way down. Then outrun the sasquatch.",
+    genre: ["Arcade", "3D", "Skiing"],
+    url: "https://last-chair.hammarjw.workers.dev/",
+    image: "img/last-chair.webp",
+    video: "video/last-chair.mp4",
+    accent: "#e8553a",
+    status: "live",
+  },
 ];
