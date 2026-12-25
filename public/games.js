@@ -3,7 +3,7 @@
 // tilt: true when the game steers by tilting the phone; the launcher asks for motion
 // permission and passes the readings in (see app.js).
 // exitLink: true when the game has its own return icon (mikerosoft-home.svg, bottom-left);
-// otherwise the home-screen app shows a small home button over the game.
+// otherwise the launcher runs the game in a frame with a small home button over it.
 // status: "live" shows a Play button; "soon" shows a Coming soon card.
 window.MIKEROSOFT_GAMES = [
   {
