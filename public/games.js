@@ -187,4 +187,16 @@ window.MIKEROSOFT_GAMES = [
     exitLink: true,
     status: "live",
   },
+  {
+    id: "golf-cart-racing",
+    title: "Golf Cart Racing",
+    tagline: "Floor it down the fairway, jump the creek, and mind the golfers.",
+    genre: ["Racing", "3D", "32 courses"],
+    url: "https://golfcartracing.pages.dev/",
+    image: "img/golf-cart-racing.webp",
+    video: "video/golf-cart-racing.mp4",
+    accent: "#4cbf5a",
+    exitLink: true,
+    status: "live",
+  },
 ];
