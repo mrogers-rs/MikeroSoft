@@ -5,6 +5,7 @@
 // exitLink: true when the game has its own return icon (mikerosoft-home.svg, bottom-left);
 // otherwise the launcher runs the game in a frame with a small home button over it.
 // homeTop: puts that home button at the top left, this many pixels down, instead of bottom left.
+// homeLeftWide: with homeTop, how far from the left the button sits when the phone is sideways.
 // status: "live" shows a Play button; "soon" shows a Coming soon card.
 window.MIKEROSOFT_GAMES = [
   {
@@ -197,6 +198,19 @@ window.MIKEROSOFT_GAMES = [
     video: "video/golf-cart-racing.mp4",
     accent: "#4cbf5a",
     exitLink: true,
+    status: "live",
+  },
+  {
+    id: "ramp2ramp",
+    title: "Ramp to Ramp",
+    tagline: "Hit your speed, clear the buses, stick the landing.",
+    genre: ["Stunts", "3D", "Career"],
+    url: "https://ramp2ramp.hammarjw.workers.dev/",
+    image: "img/ramp2ramp.webp",
+    video: "video/ramp2ramp.mp4",
+    accent: "#e0281c",
+    homeTop: 52,
+    homeLeftWide: 124,
     status: "live",
   },
 ];
